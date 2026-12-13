@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite Odù Èjè de Ivaní da Oxum</title>
+<meta name="claude:search" content="Convite digital interativo em tons de dourado e branco, com envelope lacrado que se abre ao toque e páginas com fotos e mensagem. Tem botão para confirmar presença escolhendo o nome e o dia, e botão de localização que abre o mapa. Parecido com um convite de casamento ou de festa para celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--gold:#b8892b;--deep:#7a5410;--ink:#3b2a0c;--cream:#fbf6ea}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 50% 20%,#f6e7bf,#d9b25e 70%,#a87a22);color:var(--ink);font:16px/1.5 Lora,Georgia,serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;cursor:pointer;background:inherit;transition:opacity .9s ease .5s,visibility 0s 1.4s}
+#cover .card{position:relative;height:min(100dvh,177.78vw);aspect-ratio:9/16;background:url(pg1.jpg) center/cover;box-shadow:0 10px 40px #0004;transition:transform 1.2s cubic-bezier(.6,0,.3,1)}
+#cover .seal{position:absolute;left:43%;top:49.5%;width:16%;aspect-ratio:1;border-radius:50%;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ffe9a088}50%{box-shadow:0 0 0 18px #ffe9a000}}
+#cover.open{opacity:0;visibility:hidden}
+#cover.open .card{transform:scale(1.25) translateY(-4%)}
+</style>
+<div id="cover" role="button" tabindex="0" aria-label="Abrir o convite">
+  <div class="card"><span class="seal"></span></div>
+</div>
+
+<style>
+main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.pg{height:100dvh;scroll-snap-align:start;display:grid;place-items:center}
+.pg .card{position:relative;height:min(100dvh,177.78vw);aspect-ratio:9/16;background:center/cover no-repeat;box-shadow:0 10px 40px #0004}
+.reveal .card{animation:rise 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;letter-spacing:.05em;background:#0005;padding:4px 12px;border-radius:20px;animation:bob 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes bob{50%{transform:translate(-50%,5px)}}
+.hot{position:absolute;display:block;border-radius:18px;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.hot:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--gold)}
+.hot::after{content:"";position:absolute;inset:8% 14% 32%;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+#bConf{left:24%;top:74%;width:29%;height:22%}
+#bLoc{left:53.5%;top:74%;width:22%;height:19%}
+#bConf::after{inset:11% 24% 52%}
+#bLoc::after{inset:13% 22% 42% 11%;border-radius:22%}
+</style>
+<main id="pages" hidden>
+  <section class="pg"><div class="card" style="background-image:url(pg2.jpg)"><span class="hint">deslize para cima ↑</span></div></section>
+  <section class="pg"><div class="card" style="background-image:url(pg3.jpg)"><span class="hint">deslize para cima ↑</span></div></section>
+  <section class="pg"><div class="card" style="background-image:url(pg4.jpg)">
+    <a class="hot" id="bConf" href="#confirmar" aria-label="Confirmar presença"></a>
+    <a class="hot" id="bLoc" target="_blank" rel="noopener" aria-label="Abrir localização no Google Maps"
+       href="https://maps.app.goo.gl/FJZ6QT4Ktyx2yh4A9"></a>
+  </div></section>
+</main>
+
+<style>
+#dlg{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:#2a1b0599;backdrop-filter:blur(4px)}
+#dlg[hidden]{display:none}
+.box{width:min(420px,100%);background:var(--cream);border:2px solid #e3c77d;border-radius:20px;padding:22px 20px 20px;box-shadow:0 20px 60px #0006;animation:rise .4s ease both;position:relative}
+.box h2{font:400 44px/1.05 "Great Vibes",cursive;color:var(--deep);margin:0 0 4px;text-align:center}
+.box p.sub{margin:0 0 16px;text-align:center;font-size:15px;color:#6b5525}
+.box label.f{display:block;font-weight:600;margin:0 0 6px}
+.box input[type=text]{width:100%;font:16px Lora,serif;padding:12px 14px;border:1.5px solid #d9bd73;border-radius:12px;background:#fff;color:var(--ink)}
+.box input[type=text]:focus{outline:3px solid #e8c766;border-color:var(--gold)}
+.days{display:grid;gap:8px;margin:16px 0 18px;border:0;padding:0}
+.days legend{font-weight:600;margin-bottom:6px;padding:0}
+.days label{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1.5px solid #e1cb8e;border-radius:12px;background:#fff;cursor:pointer}
+.days input{accent-color:var(--gold);width:20px;height:20px}
+.days label:has(input:checked){border-color:var(--gold);background:#fff4d6;box-shadow:inset 0 0 0 1px var(--gold)}
+.days small{color:#8a7036;margin-left:auto;font-size:13px}
+.go{display:block;width:100%;border:0;cursor:pointer;text-align:center;text-decoration:none;font:600 17px Lora,serif;color:#fff;padding:14px;border-radius:14px;background:linear-gradient(180deg,#d9a93f,#a87a22);box-shadow:0 4px 0 #7a5410}
+.go[aria-disabled=true]{filter:grayscale(.5) opacity(.7)}
+.err{color:#a1281b;font-size:14px;min-height:20px;margin:8px 0 0;text-align:center}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:26px;color:#8a7036;cursor:pointer;border-radius:50%}
+.done{text-align:center}
+.done .big{font-size:56px;line-height:1;color:var(--gold)}
+</style>
+<div id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="box">
+    <button class="x" id="close" aria-label="Fechar">×</button>
+    <div id="formView">
+      <h2 id="dlgT">Confirmar presença</h2>
+      <p class="sub">Odù Èjè de Ivaní da Oxum</p>
+      <label class="f" for="nome">Seu nome</label>
+      <input type="text" id="nome" autocomplete="name" placeholder="Nome e sobrenome" maxlength="80">
+      <fieldset class="days">
+        <legend>Qual dia você vai?</legend>
+        <label><input type="radio" name="dia" value="Sábado 16/01"> Sábado 16/01 <small>21:00h</small></label>
+        <label><input type="radio" name="dia" value="Domingo 17/01"> Domingo 17/01 <small>19:00h</small></label>
+        <label><input type="radio" name="dia" value="Os dois dias (16 e 17)"> Os dois dias <small>16 e 17</small></label>
+      </fieldset>
+      <button type="button" class="go" id="send" aria-disabled="true">Confirmar minha presença</button>
+      <p class="err" id="err" aria-live="polite"></p>
+    </div>
+    <div id="doneView" class="done" hidden>
+      <div class="big">✓</div>
+      <h2>Axé!</h2>
+      <p class="sub" id="doneMsg"></p>
+      <a class="go" href="#" id="ok">Voltar ao convite</a>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+// Formulário Google que recebe as confirmações (preencher com os dados do formulário)
+const FORM = { id: "1FAIpQLScM--cYc8ao2qA4Gh9mRMaq3OFThknepMw8BZxrzs4Y0ltaJw", nome: "entry.857291792", dia: "entry.1816591973" };
+
+const cover = document.getElementById('cover');
+const pages = document.getElementById('pages');
+const dlg = document.getElementById('dlg');
+const nome = document.getElementById('nome');
+const send = document.getElementById('send');
+const err = document.getElementById('err');
+
+function openInvite(){
+  if (cover.classList.contains('open')) return;
+  pages.hidden = false;
+  pages.classList.add('reveal');
+  cover.classList.add('open');
+}
+cover.addEventListener('click', openInvite);
+cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInvite(); } });
+
+const dia = () => (document.querySelector('input[name=dia]:checked') || {}).value || '';
+
+function refresh(){
+  const ok = nome.value.trim().length >= 2 && dia();
+  send.setAttribute('aria-disabled', ok ? 'false' : 'true');
+  if (ok) err.textContent = '';
+}
+nome.addEventListener('input', refresh);
+document.querySelectorAll('input[name=dia]').forEach(r => r.addEventListener('change', refresh));
+
+function showForm(){
+  document.getElementById('formView').hidden = false;
+  document.getElementById('doneView').hidden = true;
+  err.textContent = '';
+  dlg.hidden = false;
+  refresh();
+  setTimeout(() => nome.focus(), 50);
+}
+function closeDlg(){ dlg.hidden = true; }
+
+document.getElementById('bConf').addEventListener('click', e => { e.preventDefault(); showForm(); });
+document.getElementById('close').addEventListener('click', closeDlg);
+document.getElementById('ok').addEventListener('click', e => { e.preventDefault(); closeDlg(); });
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.hidden) closeDlg(); });
+
+let busy = false;
+send.addEventListener('click', async () => {
+  const n = nome.value.trim(), d = dia();
+  if (n.length < 2){ err.textContent = 'Escreva seu nome, por favor.'; nome.focus(); return; }
+  if (!d){ err.textContent = 'Escolha o dia em que você vai.'; return; }
+  if (busy) return;
+  busy = true; send.textContent = 'Enviando…';
+  try {
+    const body = new URLSearchParams({ [FORM.nome]: n, [FORM.dia]: d });
+    await fetch('https://docs.google.com/forms/d/e/' + FORM.id + '/formResponse', { method: 'POST', mode: 'no-cors', body });
+    document.getElementById('doneMsg').textContent = n + ', sua presença foi confirmada para: ' + d + '. Será uma honra receber você!';
+    document.getElementById('formView').hidden = true;
+    document.getElementById('doneView').hidden = false;
+    nome.value = ''; document.querySelectorAll('input[name=dia]').forEach(r => r.checked = false);
+  } catch (e) {
+    err.textContent = 'Não foi possível enviar. Verifique a internet e tente de novo.';
+  } finally {
+    busy = false; send.textContent = 'Confirmar minha presença'; refresh();
+  }
+});
+}
+</script>
+</body>
+</html>
