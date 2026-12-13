@@ -160,25 +160,41 @@ document.getElementById('ok').addEventListener('click', e => { e.preventDefault(
 dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.hidden) closeDlg(); });
 
-let busy = false;
-send.addEventListener('click', async () => {
+// Envio por formulário oculto (POST normal do navegador para o Google Forms)
+const gf = document.createElement('iframe');
+gf.name = 'gfSink'; gf.hidden = true; gf.setAttribute('aria-hidden', 'true');
+document.body.appendChild(gf);
+const gform = document.createElement('form');
+gform.method = 'POST'; gform.target = 'gfSink'; gform.hidden = true;
+gform.action = 'https://docs.google.com/forms/d/e/' + FORM.id + '/formResponse';
+const field = (k) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; gform.appendChild(i); return i; };
+const fNome = field(FORM.nome), fDia = field(FORM.dia);
+field(FORM.dia + '_sentinel');
+field('fvv').value = '1';
+field('pageHistory').value = '0';
+document.body.appendChild(gform);
+
+let busy = false, timer = null;
+function done(n, d){
+  clearTimeout(timer); busy = false;
+  send.textContent = 'Confirmar minha presença';
+  document.getElementById('doneMsg').textContent = n + ', sua presença foi confirmada para: ' + d + '. Será uma honra receber você!';
+  document.getElementById('formView').hidden = true;
+  document.getElementById('doneView').hidden = false;
+  nome.value = ''; document.querySelectorAll('input[name=dia]').forEach(r => r.checked = false);
+  refresh();
+}
+send.addEventListener('click', () => {
   const n = nome.value.trim(), d = dia();
   if (n.length < 2){ err.textContent = 'Escreva seu nome, por favor.'; nome.focus(); return; }
   if (!d){ err.textContent = 'Escolha o dia em que você vai.'; return; }
   if (busy) return;
-  busy = true; send.textContent = 'Enviando…';
-  try {
-    const body = new URLSearchParams({ [FORM.nome]: n, [FORM.dia]: d });
-    await fetch('https://docs.google.com/forms/d/e/' + FORM.id + '/formResponse', { method: 'POST', mode: 'no-cors', body });
-    document.getElementById('doneMsg').textContent = n + ', sua presença foi confirmada para: ' + d + '. Será uma honra receber você!';
-    document.getElementById('formView').hidden = true;
-    document.getElementById('doneView').hidden = false;
-    nome.value = ''; document.querySelectorAll('input[name=dia]').forEach(r => r.checked = false);
-  } catch (e) {
-    err.textContent = 'Não foi possível enviar. Verifique a internet e tente de novo.';
-  } finally {
-    busy = false; send.textContent = 'Confirmar minha presença'; refresh();
-  }
+  if (!navigator.onLine){ err.textContent = 'Sem internet. Conecte-se e tente de novo.'; return; }
+  busy = true; send.textContent = 'Enviando…'; err.textContent = '';
+  fNome.value = n; fDia.value = d;
+  gf.onload = () => done(n, d);
+  timer = setTimeout(() => done(n, d), 6000);
+  gform.submit();
 });
 }
 </script>
